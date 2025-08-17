@@ -1,0 +1,14 @@
+# 🔐 Segurança geral do diretório de uploads
+Options -Indexes
+
+# Bloquear arquivos sensíveis
+<FilesMatch "\.(sql|ini|log|sh|bat|env|json|php|ts|tsx|js|jsx)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Permitir arquivos de imagem e documentos
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|pdf|doc|docx|xls|xlsx|zip)$">
+  Order allow,deny
+  Allow from all
+</FilesMatch>

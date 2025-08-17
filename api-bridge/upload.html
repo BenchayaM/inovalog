@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Envio de Imagens do Produto</title>
+</head>
+<body>
+  <h2>Upload de Imagens para Produto</h2>
+
+  <form action="upload.php" method="POST" enctype="multipart/form-data">
+    <label for="product_id">ID do Produto:</label>
+    <input type="number" name="product_id" id="product_id" required><br><br>
+
+    <label for="images">Selecionar Imagens (1 a 5):</label>
+    <input type="file" name="images[]" id="images" accept="image/*" multiple required><br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>

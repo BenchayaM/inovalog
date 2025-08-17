@@ -1,0 +1,63 @@
+.pdf-header img {
+  width: 600px;
+  display: block;
+  margin: 0 auto 24px auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.pdf-export-area {
+  width: 744px;
+  margin: 0 auto;
+  font-size: 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 12px 16px 16px 16px;
+}
+
+.pdf-export-area table {
+  font-size: 10px;
+}
+
+.pdf-export-area img {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: contain;
+}
+
+.pdf-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.pdf-export-area table th,
+.pdf-export-area table td {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.pdf-export-area table th {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.pdf-export-area .totais-bloco,
+.pdf-export-area .totais-bloco * {
+  font-size: 12px !important;
+}
+
+.pdf-export-area, .pdf-export-area table {
+  width: 100% !important;
+  overflow-x: visible !important;
+}
+
+@media print {
+  .pdf-export-area, .pdf-export-area table {
+    width: 100% !important;
+    overflow-x: visible !important;
+  }
+} 

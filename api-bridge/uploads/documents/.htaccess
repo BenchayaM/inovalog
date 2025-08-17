@@ -1,0 +1,5 @@
+<FilesMatch "\.(pdf|doc|docx|xls|xlsx|zip)$">
+  Order allow,deny
+  Allow from all
+</FilesMatch>
+Options -Indexes

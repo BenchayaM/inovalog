@@ -1,0 +1,14 @@
+# Ativa reescrita de URL
+RewriteEngine On
+
+# Impede listagem de diretórios
+Options -Indexes
+
+# Define codificação padrão
+AddDefaultCharset UTF-8
+
+# Protege arquivos sensíveis
+<FilesMatch "(\.env|\.htaccess|config\.php|database\.php)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

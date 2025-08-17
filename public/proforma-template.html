@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proforma Invoice</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      background: #f7f7f7; 
+      color: #333;
+    }
+    .container { 
+      max-width: 1000px; 
+      margin: 40px auto; 
+      background: #fff; 
+      padding: 32px; 
+      border-radius: 8px; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    }
+    .header { 
+      display: flex; 
+      align-items: flex-start; 
+      justify-content: space-between; 
+      margin-bottom: 32px; 
+    }
+    .company-info {
+      flex: 1;
+    }
+    .logo { 
+      height: 60px; 
+      margin-bottom: 8px;
+    }
+    .company-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .company-details {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.4;
+    }
+    .title-section {
+      text-align: center;
+    }
+    .title { 
+      font-size: 28px; 
+      font-weight: bold; 
+      color: #1a237e; 
+      margin-bottom: 8px;
+    }
+    .invoice-details {
+      font-size: 14px;
+      color: #666;
+    }
+    .section { 
+      margin-bottom: 24px; 
+    }
+    .section-title { 
+      font-size: 18px;
+      font-weight: bold; 
+      color: #333; 
+      margin-bottom: 8px; 
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 4px;
+    }
+    .buyer-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .buyer-name {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .info-table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 16px; 
+    }
+    .info-table td { 
+      padding: 4px 8px; 
+      vertical-align: top;
+    }
+    .items-table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 16px; 
+    }
+    .items-table th, .items-table td { 
+      border: 1px solid #ddd; 
+      padding: 8px; 
+      text-align: left; 
+    }
+    .items-table th { 
+      background: #f5f5f5; 
+      color: #333; 
+      font-weight: bold;
+    }
+    .items-table td {
+      vertical-align: top;
+    }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-semibold { font-weight: 600; }
+    .summary-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+    .summary-table {
+      width: 100%;
+    }
+    .summary-table td {
+      padding: 4px 0;
+    }
+    .summary-table .total-row {
+      border-top: 1px solid #ddd;
+      padding-top: 8px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .physical-data {
+      font-size: 14px;
+    }
+    .physical-data div {
+      margin-bottom: 4px;
+    }
+    .commercial-terms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      font-size: 14px;
+    }
+    .commercial-terms div {
+      margin-bottom: 4px;
+    }
+    .banking-info {
+      font-size: 14px;
+    }
+    .banking-info div {
+      margin-bottom: 4px;
+    }
+    .special-terms { 
+      background: #f9f9f9; 
+      padding: 16px; 
+      border-radius: 4px; 
+      margin-bottom: 16px; 
+      font-size: 14px;
+    }
+    .footer { 
+      margin-top: 48px; 
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .footer-left {
+      font-size: 12px;
+      color: #666;
+    }
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .stamp {
+      text-align: center;
+    }
+    .stamp img {
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    .signature {
+      text-align: center;
+    }
+    .signature-line {
+      border-bottom: 1px solid #333;
+      width: 128px;
+      margin-bottom: 8px;
+    }
+    .signature-text {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .signature-subtext {
+      font-size: 12px;
+      color: #666;
+    }
+    @media (max-width: 768px) {
+      .container { 
+        padding: 16px; 
+        margin: 20px;
+      }
+      .header { 
+        flex-direction: column; 
+        align-items: flex-start; 
+      }
+      .buyer-info {
+        grid-template-columns: 1fr;
+      }
+      .summary-section {
+        grid-template-columns: 1fr;
+      }
+      .commercial-terms {
+        grid-template-columns: 1fr;
+      }
+      .footer {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .footer-right {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="company-info">
+        <img src="/inova-log-logo.png" alt="Logo" class="logo" />
+        <div class="company-name">INOVA-LOG EXPORT LTDA</div>
+        <div class="company-details">
+          Av. Paulista, 1000, São Paulo, SP<br>
+          Brazil<br>
+          Tel: +55 11 3456-7890 | Email: contato@inovalog.com.br<br>
+          Website: www.inovalog.com.br
+        </div>
+      </div>
+      <div class="title-section">
+        <div class="title">PROFORMA INVOICE</div>
+        <div class="invoice-details">
+          <div>No.: PI-2024-0001</div>
+          <div>Date: 2024-06-01</div>
+          <div>Valid Until: 2024-07-01</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buyer Information -->
+    <div class="section">
+      <div class="section-title">BUYER / IMPORTER</div>
+      <div class="buyer-info">
+        <div>
+          <div class="buyer-name">Global Import Solutions</div>
+          <div>Rua do Cliente, 123, Rio de Janeiro, RJ</div>
+          <div>Postal Code: 20000-000</div>
+          <div>Country: Brazil</div>
+        </div>
+        <div>
+          <div><strong>Attn:</strong> John Doe</div>
+          <div><strong>Tel:</strong> +55 21 1234-5678</div>
+          <div><strong>Email:</strong> cliente@email.com</div>
+          <div><strong>Document:</strong> 12.345.678/0001-90</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="section">
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Product Description</th>
+            <th>Model</th>
+            <th class="text-center">NCM</th>
+            <th class="text-center">Qty</th>
+            <th class="text-center">Unit</th>
+            <th class="text-center">Unit Price</th>
+            <th class="text-center">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1</td>
+            <td>Vidro Float 6mm</td>
+            <td>VF-6MM-001</td>
+            <td class="text-center">7005.29.00</td>
+            <td class="text-center">100.00</td>
+            <td class="text-center">M2</td>
+            <td class="text-right">$8.50</td>
+            <td class="text-right font-semibold">$850.00</td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td>Espelho Prata 4mm</td>
+            <td>ESP-4MM-001</td>
+            <td class="text-center">7009.91.00</td>
+            <td class="text-center">5.00</td>
+            <td class="text-center">UN</td>
+            <td class="text-right">$8.10</td>
+            <td class="text-right font-semibold">$40.50</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Summary and Physical Data -->
+    <div class="summary-section">
+      <div>
+        <div class="section-title">SUMMARY</div>
+        <table class="summary-table">
+          <tbody>
+            <tr>
+              <td><strong>Subtotal:</strong></td>
+              <td class="text-right">$890.50</td>
+            </tr>
+            <tr>
+              <td><strong>Services:</strong></td>
+              <td class="text-right">$0.00</td>
+            </tr>
+            <tr>
+              <td><strong>Freight:</strong></td>
+              <td class="text-right">$0.00</td>
+            </tr>
+            <tr class="total-row">
+              <td><strong>TOTAL:</strong></td>
+              <td class="text-right">$890.50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="section-title">PHYSICAL DATA</div>
+        <div class="physical-data">
+          <div><strong>Total Weight:</strong> 1,250.00 kg</div>
+          <div><strong>Total Volume:</strong> 2.500 CBM</div>
+          <div><strong>Total Pallets:</strong> 10</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commercial Terms -->
+    <div class="section">
+      <div class="section-title">COMMERCIAL TERMS</div>
+      <div class="commercial-terms">
+        <div>
+          <div><strong>Currency:</strong> USD</div>
+          <div><strong>Incoterm:</strong> CIF</div>
+          <div><strong>Port:</strong> Santos, Brazil</div>
+        </div>
+        <div>
+          <div><strong>Payment Terms:</strong> 50% T/T in advance, 50% T/T before shipment</div>
+          <div><strong>Delivery:</strong> Standard Delivery (30-45 days)</div>
+          <div><strong>Validity:</strong> 2024-07-01</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banking Information -->
+    <div class="section">
+      <div class="section-title">BANKING INFORMATION</div>
+      <div class="banking-info">
+        <div><strong>Beneficiary:</strong> INOVA-LOG EXPORT LTDA</div>
+        <div><strong>Bank:</strong> Banco do Brasil</div>
+        <div><strong>Address:</strong> Av. Paulista, 1000, São Paulo, SP, Brazil</div>
+        <div><strong>A/C No:</strong> 12345-6</div>
+        <div><strong>SWIFT:</strong> BRASBRSP</div>
+        <div><strong>IBAN:</strong> BR1234567890123456789012345</div>
+      </div>
+    </div>
+
+    <!-- Special Terms -->
+    <div class="section">
+      <div class="section-title">SPECIAL TERMS & CONDITIONS</div>
+      <div class="special-terms">
+        All bank charges outside Brazil are for buyer's account.<br>
+        This quotation is valid for 30 days from the date of issue.<br>
+        Quality standards according to international specifications.<br>
+        Packing in export carton boxes suitable for sea freight.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">
+        <div>This proforma invoice is valid for 30 days from the date of issue.</div>
+        <div>All bank charges outside Brazil are for buyer's account.</div>
+      </div>
+      <div class="footer-right">
+        <div class="stamp">
+          <img src="/exporters-stamps/exporter_stamp_1751414587984.jpg" alt="Company Stamp" />
+        </div>
+        <div class="signature">
+          <div class="signature-line"></div>
+          <div class="signature-text">Authorized Signature</div>
+          <div class="signature-subtext">Seller/Exporter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html> 
